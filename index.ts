@@ -69,11 +69,31 @@ async function playGame() {
     return;
   }
 
-  const secretNumber = Math.floor(Math.random() * 10) + 1;
+  let maxNumber: number;
+
+  while (true) {
+    const answer = await ask("Vali maksimumarv (vähemalt 2): ");
+
+    if (!/^\d+$/.test(answer)) {
+      console.log("Palun sisesta täisarv!");
+      continue;
+    }
+
+    maxNumber = Number(answer);
+
+    if (!Number.isSafeInteger(maxNumber) || maxNumber < 2) {
+      console.log("Maksimumarv peab olema vähemalt 2!");
+      continue;
+    }
+
+    break;
+  }
+
+  const secretNumber = Math.floor(Math.random() * maxNumber) + 1;
   let mistakes = 0;
 
   console.log(`\nTere, ${name}!`);
-  console.log("Arva ära number vahemikus 1–10!");
+  console.log(`Arva ära number vahemikus 1–${maxNumber}!`);
 
   while (true) {
     const answer = await ask("\nSisesta oma pakkumine: ");
@@ -85,8 +105,8 @@ async function playGame() {
 
     const guess = Number(answer);
 
-    if (guess < 1 || guess > 10) {
-      console.log("Number peab olema 1–10!");
+    if (guess < 1 || guess > maxNumber) {
+      console.log(`Number peab olema 1–${maxNumber}!`);
       continue;
     }
 
