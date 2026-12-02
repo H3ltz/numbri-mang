@@ -2,7 +2,7 @@
 import { createInterface } from "node:readline";
 import { readFile, writeFile } from "node:fs/promises";
 
-const SCORE_FILE = `${process.env.HOME}/numbri-mang/score.json`;
+const SCORE_FILE = new URL("./score.json", import.meta.url);
 
 interface Player {
   name: string;
